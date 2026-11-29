@@ -71,6 +71,216 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-blog-26-11-29" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/29/blog-26-11-29/" class="article-date">
+  <time class="dt-published" datetime="2026-11-29T01:14:03.000Z" itemprop="datePublished">2026-11-29</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/11/29/blog-26-11-29/">blog 26 11 29</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h2 id="python的输入输出"><a href="#python的输入输出" class="headerlink" title="python的输入输出"></a>python的输入输出</h2><p>Python两种输出值的方式: 表达式语句和 print() 函数</p>
+<h5 id="输出格式美化"><a href="#输出格式美化" class="headerlink" title="输出格式美化"></a>输出格式美化</h5><p>str():函数返回一个用户易读的表达形式,细节可能被忽略</p>
+<p>repr(): 产生一个解释器易读的表达形式，引号、转义、类型信息都会保留</p>
+<p><img src="/2026/11/29/blog-26-11-29/image-20261129102015202.png" alt="image-20261129102015202"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">print(str(&quot;a\nb&quot;))     # 输出两行：a / b </span><br><span class="line"></span><br><span class="line">print(repr(&quot;a\nb&quot;))    # 输出一行：&#x27;a\nb&#x27; </span><br><span class="line"></span><br><span class="line">print(len(str(&quot;a\nb&quot;)))    # 3 </span><br><span class="line"></span><br><span class="line">print(len(repr(&quot;a\nb&quot;)))   # 6</span><br></pre></td></tr></table></figure>
+
+<p>str 把换行变成了不可见的真实换行，你看不出原文长什么样</p>
+<p>repr 把控制字符、引号、不可见空格全暴露出来</p>
+<h3 id="输出平方立方表"><a href="#输出平方立方表" class="headerlink" title="输出平方立方表"></a>输出平方立方表</h3><p><img src="/2026/11/29/blog-26-11-29/image-20261129104307163.png" alt="image-20261129104307163"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">for x in range(1,11):</span><br><span class="line">    print(repr(x).rjust(2),repr(x*x).rjust(3),end=&quot; &quot;)</span><br><span class="line">    print(repr(x*x*x).rjust(4))</span><br></pre></td></tr></table></figure>
+
+<p> 其中，</p>
+<p>rjust(2)是字符串的右对齐补齐方法，在左边补空格到总长度为2，够长不补。</p>
+<p>使用.rjust要保证是字符串，所以使用rper()</p>
+<p>end&#x3D;” “则是输出完后输出一个空格(没有则默认换行)，下一个print可以接在同一行</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">for x in range(1, 11):</span><br><span class="line">    print(&#x27;&#123;0:2d&#125; &#123;1:3d&#125; &#123;2:4d&#125;&#x27;.format(x, x*x, x*x*x))</span><br></pre></td></tr></table></figure>
+
+<p>其中，</p>
+<h4 id="format-里花括号中的语法是-索引-格式说明"><a href="#format-里花括号中的语法是-索引-格式说明" class="headerlink" title="format 里花括号中的语法是 {索引:格式说明}"></a>format 里花括号中的语法是 {索引:格式说明}</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">print(&#x27;&#123;&#125;网址： &quot;&#123;&#125;!&quot;&#x27;.format(&#x27;菜鸟教程&#x27;, &#x27;www.runoob.com&#x27;))</span><br><span class="line">菜鸟教程网址： &quot;www.runoob.com!&quot;</span><br></pre></td></tr></table></figure>
+
+<p>括号及其里面的字符 (称作格式化字段) 将会被 format() 中的参数替换。</p>
+<h4 id="0-2d-第零个参数，两个位宽，十进制"><a href="#0-2d-第零个参数，两个位宽，十进制" class="headerlink" title="{0:2d}第零个参数，两个位宽，十进制"></a>{0:2d}第零个参数，两个位宽，十进制</h4><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+<th>255 的输出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>:d</td>
+<td>十进制</td>
+<td><code>255</code></td>
+</tr>
+<tr>
+<td>:b</td>
+<td>二进制</td>
+<td><code>11111111</code></td>
+</tr>
+<tr>
+<td>:o</td>
+<td>八进制</td>
+<td><code>377</code></td>
+</tr>
+<tr>
+<td>:x</td>
+<td>十六进制（小写）</td>
+<td><code>ff</code></td>
+</tr>
+<tr>
+<td>:X</td>
+<td>十六进制（大写）</td>
+<td><code>FF</code></td>
+</tr>
+<tr>
+<td>:#b :#o :#x :#X</td>
+<td>带前缀</td>
+<td><code>0b11111111</code>、<code>0o377</code>、<code>0xff</code>、<code>0XFF</code></td>
+</tr>
+<tr>
+<td>:c</td>
+<td>按字符码转字符</td>
+<td><code>65:c</code> → <code>A</code></td>
+</tr>
+<tr>
+<td>:n</td>
+<td>按本地习惯分组</td>
+<td>类似 <code>:d</code>，跟系统区域有关</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+<th>3.14159 的输出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>:.2f</code></td>
+<td>保留 2 位小数的定点</td>
+<td><code>3.14</code></td>
+</tr>
+<tr>
+<td><code>:.3e</code></td>
+<td>科学计数法</td>
+<td><code>3.142e+00</code></td>
+</tr>
+<tr>
+<td><code>:%</code></td>
+<td>百分比</td>
+<td><code>314.159000%</code></td>
+</tr>
+<tr>
+<td><code>:g</code></td>
+<td>自动选定点或科学</td>
+<td><code>3.14159</code></td>
+</tr>
+<tr>
+<td><code>:s</code></td>
+<td>字符串（默认）</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>也可以在{ }中指定format中的位置，和使用关键字</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">print(&#x27;站点列表 &#123;0&#125;, &#123;1&#125;, 和 &#123;other&#125;。&#x27;.format(&#x27;Google&#x27;, &#x27;Runoob&#x27;, other=&#x27;Taobao&#x27;))</span><br><span class="line">站点列表 Google, Runoob, 和 Taobao。</span><br></pre></td></tr></table></figure>
+
+<p><strong>!a</strong> (使用 <strong>ascii()</strong>), <strong>!s</strong> (使用 <strong>str()</strong>) 和 <strong>!r</strong> (使用 <strong>repr()</strong>) 可以用于在格式化某个值之前对其进行转化</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">print(&#x27;&#123;!r&#125;&#x27;.format(&quot;abc&quot;)) #&#x27;abc&#x27;</span><br><span class="line">print(&#x27;&#123;&#125;&#x27;.format(&quot;abc&quot;)) #abc</span><br></pre></td></tr></table></figure>
+
+<p>在 <strong>:</strong> 后传入一个整数, 可以保证该域至少有这么多的宽度</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">table = &#123;&#x27;Google&#x27;: 1, &#x27;Runoob&#x27;: 2, &#x27;Taobao&#x27;: 3&#125;</span><br><span class="line">for name, number in table.items():</span><br><span class="line">    print(&#x27;&#123;0:10&#125; ==&gt; &#123;1:10d&#125;&#x27;.format(name, number))</span><br><span class="line"></span><br><span class="line">Google     ==&gt;          1</span><br><span class="line">Runoob     ==&gt;          2</span><br><span class="line">Taobao     ==&gt;          3</span><br></pre></td></tr></table></figure>
+
+<h4 id="zfill-它会在数字的左边填充-0"><a href="#zfill-它会在数字的左边填充-0" class="headerlink" title="zfill(), 它会在数字的左边填充 0"></a>zfill(), 它会在数字的左边填充 0</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">print(&quot;12&quot;.zfill(4)) #0012</span><br></pre></td></tr></table></figure>
+
+<h3 id="输入"><a href="#输入" class="headerlink" title="输入"></a>输入</h3><p>输入使用input</p>
+<p>在 Python 中，文件操作通过 open() 函数完成,该函数会返回一个文件对象（file object），用于后续的读取或写入操作</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">open(file, mode=&#x27;r&#x27;, buffering=-1, encoding=None, errors=None, newline=None,closefd=True, opener=None)</span><br></pre></td></tr></table></figure>
+
+<p>file:要访问的文件路径</p>
+<p>mode:打开文件模式，可用于指定读写方式。默认是r(只读)。w(只写)，a(追加方式打开，到末尾)</p>
+<p>buffering:设置缓冲</p>
+<p>encoding:一般是utf-8</p>
+<p>errors:报错级别</p>
+<p>newline:区分换行符</p>
+<p>closefd:传入的file参数类型</p>
+<p>opener:设置自定义开启器，开启器的返回值必须是一个打开的文件描述符</p>
+<h3 id="写入write"><a href="#写入write" class="headerlink" title="写入write"></a>写入write</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">f = open(&quot;/abcd/abc.txt&quot;,&quot;w&quot;)</span><br><span class="line">f.write(&quot;python&quot;)</span><br><span class="line">f.close()</span><br></pre></td></tr></table></figure>
+
+<p>如果加入s&#x3D;f.write(“   “),再输出s，得到的是输入的字符数</p>
+<p>打开abcd文件夹，打开或创建abc.txt。写入python，之后关闭。要注意用w打开文件后，会清理原本内容</p>
+<p>不close文件会导致文件被锁定，可以使用with。离开代码块自动关闭</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">with open(&quot;/abcd/abc.txt&quot;,&quot;r&quot;) as f:</span><br><span class="line">    c = f.read()</span><br><span class="line">    print(c)</span><br></pre></td></tr></table></figure>
+
+<p>写入一些不是字符串的东西, 那么将需要先进行转换</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">with open(&quot;/abcd/abc.txt&quot;,&quot;w&quot;) as f:</span><br><span class="line">    v = (1,2,3,4)</span><br><span class="line">    s = str(v)</span><br><span class="line">    f.write(s)</span><br></pre></td></tr></table></figure>
+
+<h3 id="使用read进行读取"><a href="#使用read进行读取" class="headerlink" title="使用read进行读取"></a>使用read进行读取</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">with open(&quot;/abcd/abc.txt&quot;,&quot;r&quot;) as f:</span><br><span class="line">    f.read()          # 整个文件读成一个字符串</span><br><span class="line">    f.read(10)        # 只读前 10 个字符</span><br><span class="line">    f.readline()      # 读一行，返回带 \n 的字符串</span><br><span class="line">    f.readlines()     # 读所有行，返回 [&quot;行1\n&quot;, &quot;行2\n&quot;, ...]</span><br></pre></td></tr></table></figure>
+
+<p>遇到大文件，使用for line in f:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">with open(&quot;/abcd/abc.txt&quot;,&quot;r&quot;) as f:</span><br><span class="line">   for line in f:</span><br><span class="line">    print(line,end=&quot;&quot;)</span><br></pre></td></tr></table></figure>
+
+<h2 id="OS"><a href="#OS" class="headerlink" title="OS"></a>OS</h2><p>使用前要导入 import os</p>
+<h5 id="os-getcwd-函数用于获取当前工作目录的路径"><a href="#os-getcwd-函数用于获取当前工作目录的路径" class="headerlink" title="os.getcwd()函数用于获取当前工作目录的路径"></a>os.getcwd()函数用于获取当前工作目录的路径</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br><span class="line">v = os.getcwd()</span><br><span class="line">print(v)</span><br></pre></td></tr></table></figure>
+
+<h5 id="os-chdir-path-函数用于改变当前工作目录。path是你想要切换到的目录路径"><a href="#os-chdir-path-函数用于改变当前工作目录。path是你想要切换到的目录路径" class="headerlink" title="os.chdir(path)函数用于改变当前工作目录。path是你想要切换到的目录路径"></a>os.chdir(path)函数用于改变当前工作目录。path是你想要切换到的目录路径</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">os.chdir(&quot;/path/to/new/directory&quot;)</span><br><span class="line">print(os.getcwd())</span><br></pre></td></tr></table></figure>
+
+<h5 id="os-listdir-path-函数用于列出指定目录中的所有文件和子目录"><a href="#os-listdir-path-函数用于列出指定目录中的所有文件和子目录" class="headerlink" title="os.listdir(path)函数用于列出指定目录中的所有文件和子目录"></a>os.listdir(path)函数用于列出指定目录中的所有文件和子目录</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br><span class="line">v = os.listdir()</span><br><span class="line">print(v)</span><br></pre></td></tr></table></figure>
+
+<h5 id="mkdir-rmdir-用于创建删除目录"><a href="#mkdir-rmdir-用于创建删除目录" class="headerlink" title="mkdir &#x2F; rmdir 用于创建删除目录"></a>mkdir &#x2F; rmdir 用于创建删除目录</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br><span class="line">os.mkdir(&quot;new_directory&quot;)</span><br><span class="line">os.rmdir(&quot;new_directory&quot;)</span><br></pre></td></tr></table></figure>
+
+<h5 id="os-remove-path-函数用于删除一个文件"><a href="#os-remove-path-函数用于删除一个文件" class="headerlink" title="os.remove(path)函数用于删除一个文件"></a>os.remove(path)函数用于删除一个文件</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">import os</span><br><span class="line">os.remove(&quot;file.txt&quot;)</span><br></pre></td></tr></table></figure>
+
+<h5 id="os-rename-old-new）-函数用于重命名文件或目录"><a href="#os-rename-old-new）-函数用于重命名文件或目录" class="headerlink" title="os.rename(old, new） 函数用于重命名文件或目录"></a>os.rename(old, new） 函数用于重命名文件或目录</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">os.rename(&quot;old.txt&quot;, &quot;new.txt&quot;)</span><br></pre></td></tr></table></figure>
+
+<h5 id="os-system-command-函数用于在操作系统的-shell-中执行命令"><a href="#os-system-command-函数用于在操作系统的-shell-中执行命令" class="headerlink" title="os.system(command) 函数用于在操作系统的 shell 中执行命令"></a>os.system(command) 函数用于在操作系统的 shell 中执行命令</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">os.system(&quot;ls -l&quot;)</span><br></pre></td></tr></table></figure>
+
+<h5 id="os-getenv-key-函数用于获取指定环境变量的值"><a href="#os-getenv-key-函数用于获取指定环境变量的值" class="headerlink" title="os.getenv(key)函数用于获取指定环境变量的值"></a>os.getenv(key)函数用于获取指定环境变量的值</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">home_directory = os.getenv(&quot;HOME&quot;)</span><br><span class="line">print(&quot;HOME 目录:&quot;, home_directory)</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="while-ture"><a href="#while-ture" class="headerlink" title="while ture :"></a>while ture :</h4><p>​	while后跟一个条件，如果条件为真，就执行循环。这里写ture，就是永远为真，会一直循环，如要跳出循环内部就要有break，return或引入sys后使用sys.exit()把流程打断。</p>
+<h4 id="try-expect"><a href="#try-expect" class="headerlink" title="try &#x2F; expect :"></a>try &#x2F; expect :</h4><p>try: 后跟可能出错的代码，expect则是出错后如何补救</p>
+<p>例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">import sys      </span><br><span class="line"></span><br><span class="line">list=[1,2,3,4]</span><br><span class="line">it = iter(list)  </span><br><span class="line"></span><br><span class="line">while True:</span><br><span class="line">    try:</span><br><span class="line">        print (next(it))</span><br><span class="line">    except StopIteration:</span><br><span class="line">        sys.exit()</span><br></pre></td></tr></table></figure>
+
+<h2 id="练习"><a href="#练习" class="headerlink" title="练习"></a>练习</h2><h5 id="使用生成器输出斐波那契数列"><a href="#使用生成器输出斐波那契数列" class="headerlink" title="使用生成器输出斐波那契数列"></a>使用生成器输出斐波那契数列</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">def fei(n):</span><br><span class="line">    a, b, counter = 0, 1, 0</span><br><span class="line">    while True:</span><br><span class="line">        if counter &gt; n:</span><br><span class="line">            return</span><br><span class="line">        yield a</span><br><span class="line">        a, b = b, a + b</span><br><span class="line">        counter += 1</span><br><span class="line"></span><br><span class="line">f = fei(10)</span><br><span class="line"></span><br><span class="line">while True:</span><br><span class="line">    try:</span><br><span class="line">        print(next(f), end=&quot; &quot;)</span><br><span class="line">    except StopIteration:</span><br><span class="line">        break</span><br></pre></td></tr></table></figure>
+
+<h5 id="创建比大小，当没有输入数字时，不会报错"><a href="#创建比大小，当没有输入数字时，不会报错" class="headerlink" title="创建比大小，当没有输入数字时，不会报错"></a>创建比大小，当没有输入数字时，不会报错</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">def f(x):</span><br><span class="line">    while True:</span><br><span class="line">        y = input(x)</span><br><span class="line">        try:</span><br><span class="line">            return float(y)</span><br><span class="line">        except ValueError:</span><br><span class="line">            print(&quot;输入数字&quot;)</span><br><span class="line">a1 = f(&quot;a1:&quot;)</span><br><span class="line">a2 = f(&quot;a2:&quot;)</span><br><span class="line">if a1&lt;a2:</span><br><span class="line">   print(&quot;a2大&quot;)</span><br><span class="line">elif a1&gt;a2:</span><br><span class="line">   print(&quot;a1大&quot;)</span><br><span class="line">else:</span><br><span class="line">   print(&quot;一样大&quot;)</span><br></pre></td></tr></table></figure>
+
+<h5 id="输入一串数字，输出最值，平均值"><a href="#输入一串数字，输出最值，平均值" class="headerlink" title="输入一串数字，输出最值，平均值"></a>输入一串数字，输出最值，平均值</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">num = input(&quot;输入一串数字&quot;)</span><br><span class="line">list1 = []</span><br><span class="line">for i in num.split():</span><br><span class="line">    list1.append(float(i))</span><br><span class="line">print(max(list1))</span><br><span class="line">print(min(list1))</span><br><span class="line">print(sum(list1)/len(list1))</span><br></pre></td></tr></table></figure>
+
+<h5 id="猜数游戏，0-100"><a href="#猜数游戏，0-100" class="headerlink" title="猜数游戏，0~100"></a>猜数游戏，0~100</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">import random</span><br><span class="line">def f(x):</span><br><span class="line">    while True:</span><br><span class="line">        y = input(x)</span><br><span class="line">        try:</span><br><span class="line">            return int(y)</span><br><span class="line">        except ValueError:</span><br><span class="line">            print(&quot;输入数字&quot;)</span><br><span class="line">def g(x):</span><br><span class="line">    n = 0</span><br><span class="line">    while True:</span><br><span class="line">       x = f(&quot;猜一个整数:&quot;)</span><br><span class="line">       n += 1</span><br><span class="line">       if x &gt; s:</span><br><span class="line">          print(&quot;大了&quot;)</span><br><span class="line">       elif x &lt; s:</span><br><span class="line">        print(&quot;小了&quot;)</span><br><span class="line">       else :</span><br><span class="line">        print(&quot;对了,猜了&quot;,n,&quot;次&quot;)</span><br><span class="line">        break</span><br><span class="line">while True:</span><br><span class="line">    s = random.randint(0, 100)</span><br><span class="line">    g(&quot;猜数字&quot;)</span><br><span class="line">    z = input(&quot;现在再玩一局吗y/n&quot;)</span><br><span class="line">    if z.lower() == &quot;y&quot;:</span><br><span class="line">        print(&quot;再来一局&quot;)</span><br><span class="line">    else:</span><br><span class="line">       break</span><br></pre></td></tr></table></figure>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://mahaoran2008.github.io/2026/11/29/blog-26-11-29/" data-id="cuidti_CvXf2vpbWu-mzSlToK" data-title="blog 26 11 29" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-blog-26-11-28" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/28/blog-26-11-28/" class="article-date">
@@ -690,6 +900,10 @@
       <ul>
         
           <li>
+            <a href="/2026/11/29/blog-26-11-29/">blog 26 11 29</a>
+          </li>
+        
+          <li>
             <a href="/2026/11/28/blog-26-11-28/">blog 26 11 28</a>
           </li>
         
@@ -703,10 +917,6 @@
         
           <li>
             <a href="/2026/11/25/blog-26-11-25/">blog.26.11.25</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/24/hello/">hello</a>
           </li>
         
       </ul>
