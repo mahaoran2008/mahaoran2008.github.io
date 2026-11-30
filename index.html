@@ -71,6 +71,69 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-blog-26-11-30" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/30/blog-26-11-30/" class="article-date">
+  <time class="dt-published" datetime="2026-11-30T00:59:03.000Z" itemprop="datePublished">2026-11-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/11/30/blog-26-11-30/">blog 26 11 30</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h3 id="sorted"><a href="#sorted" class="headerlink" title="sorted()"></a>sorted()</h3><p>sorted()可对序列进行排序，不改动数据返回一个新列表</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sorted(可迭代对象, key=None, reverse=False)</span><br></pre></td></tr></table></figure>
+
+<p>可迭代对象:列表，元组，字符串</p>
+<p>key:排序规则(可选)</p>
+<p>reverse:false默认从小到大，true从大到小</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">nums = [3, 1, 4, 2]</span><br><span class="line">f = sorted(nums，reverse=False)</span><br><span class="line">t = sorted(nums, reverse=True)</span><br><span class="line"></span><br><span class="line">print(f)       # [1, 2, 3, 4]</span><br><span class="line">print(t)       # [4, 3, 2, 1]</span><br><span class="line">print(nums)      # [3, 1, 4, 2] 原列表不变</span><br></pre></td></tr></table></figure>
+
+<h3 id="sort"><a href="#sort" class="headerlink" title="sort()"></a>sort()</h3><p>sort()会修改原数据</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">a = [3,1,2]</span><br><span class="line">a.sort()</span><br><span class="line">print(a) # [1,2,3]，a本身变了</span><br></pre></td></tr></table></figure>
+
+<h4 id="词频统计"><a href="#词频统计" class="headerlink" title="词频统计"></a>词频统计</h4><p>输入一行英文句子，统计每个单词出现几次，按次数从多到少打印。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">line = input(&quot;输入一串英文&quot;)</span><br><span class="line">w = line.split()</span><br><span class="line">d = &#123;&#125;</span><br><span class="line">for i in w:</span><br><span class="line">    d[i] = d.get(i,0)+1</span><br><span class="line">items = sorted(d.items(),key=lambda k: k[1] ,reverse=True)</span><br><span class="line">for i ,c in items:</span><br><span class="line">    print(f&quot;&#123;i:&lt;8&#125;&#123;c&#125;&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>items可以把字典中键值转化为一一对应的元组</p>
+<p>将文件word.txt中词频统计结果输出到word2.txt</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">with open( &quot;word.txt&quot;,&#x27;r&#x27;) as f:</span><br><span class="line"> text = f.read()</span><br><span class="line">print(text)</span><br><span class="line">lin = text.split()</span><br><span class="line">a = &#123;&#125;</span><br><span class="line">for i in lin:</span><br><span class="line">    a[i] = a.get(i,0)+1</span><br><span class="line">items = sorted(a.items(),key=lambda kv: kv[1], reverse=True)</span><br><span class="line">for i , c in items:</span><br><span class="line">    print(f&quot;&#123;i:&lt;9&#125;&#123;c&#125;&quot;)</span><br><span class="line">with open( &quot;word2.txt&quot;,&#x27;w&#x27;) as g:</span><br><span class="line">    for i,c in items:</span><br><span class="line">      g.write(f&quot;&#123;i:&lt;9&#125;&#123;c&#125;\n&quot;)</span><br></pre></td></tr></table></figure>
+
+<h4 id="进制转换"><a href="#进制转换" class="headerlink" title="进制转换"></a>进制转换</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">dec = int(input(&quot;输入数字：&quot;))</span><br><span class="line"></span><br><span class="line">print(&quot;十进制数为：&quot;, dec)</span><br><span class="line">print(&quot;转换为二进制为：&quot;, bin(dec))</span><br><span class="line">print(&quot;转换为八进制为：&quot;, oct(dec))</span><br><span class="line">print(&quot;转换为十六进制为：&quot;, hex(dec))</span><br></pre></td></tr></table></figure>
+
+<h2 id="回顾"><a href="#回顾" class="headerlink" title="回顾"></a>回顾</h2><h5 id="lambda与def"><a href="#lambda与def" class="headerlink" title="lambda与def"></a>lambda与def</h5><p>1，lambda是一个表达式，只能有一行，def是语句，可以多行</p>
+<p>2，lambda只能有一个表达式，def是任意多条语句</p>
+<p>3，lambda可以返回表达式的值，def需要return，否则返回None</p>
+<h5 id="生成器yield"><a href="#生成器yield" class="headerlink" title="生成器yield"></a>生成器yield</h5><p>yield先交出一个值，再暂停在这个位置，下次调用从暂停处继续。</p>
+<p>return是交出一个值并结束函数，会丢弃函数状态</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://mahaoran2008.github.io/2026/11/30/blog-26-11-30/" data-id="cuidlwa6VAGcDiquwvY5Rlyhp" data-title="blog 26 11 30" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-blog-26-11-29" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/29/blog-26-11-29/" class="article-date">
@@ -900,6 +963,10 @@
       <ul>
         
           <li>
+            <a href="/2026/11/30/blog-26-11-30/">blog 26 11 30</a>
+          </li>
+        
+          <li>
             <a href="/2026/11/29/blog-26-11-29/">blog 26 11 29</a>
           </li>
         
@@ -913,10 +980,6 @@
         
           <li>
             <a href="/2026/11/26/blog-26-11-26/">blog26.11.26</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/25/blog-26-11-25/">blog.26.11.25</a>
           </li>
         
       </ul>
