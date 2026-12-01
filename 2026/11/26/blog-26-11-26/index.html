@@ -14,7 +14,7 @@
 <meta property="og:description" content="简单的base64编码12345678import base64s &#x3D; input(&quot;输入:&quot;)s +&#x3D; &quot;&#x3D;&quot; * (-len(s) % 4)print(base64.b64decode(s).decode(&quot;utf-8&quot;))v &#x3D; input(&quot;输入:&quot;)print(base64.b64encode(v.encod">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-26T13:03:46.000Z">
-<meta property="article:modified_time" content="2026-11-28T09:25:44.963Z">
+<meta property="article:modified_time" content="2026-12-01T03:33:59.563Z">
 <meta property="article:author" content="John Doe">
 <meta name="twitter:card" content="summary">
   
@@ -97,7 +97,9 @@
       
         <h2 id="简单的base64编码"><a href="#简单的base64编码" class="headerlink" title="简单的base64编码"></a>简单的base64编码</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">import base64</span><br><span class="line"></span><br><span class="line">s = input(&quot;输入:&quot;)</span><br><span class="line">s += &quot;=&quot; * (-len(s) % 4)</span><br><span class="line">print(base64.b64decode(s).decode(&quot;utf-8&quot;))</span><br><span class="line"></span><br><span class="line">v = input(&quot;输入:&quot;)</span><br><span class="line">print(base64.b64encode(v.encode(&quot;utf-8&quot;)).decode(&quot;utf-8&quot;))</span><br></pre></td></tr></table></figure>
 
-<h5 id=""><a href="#" class="headerlink" title=""></a></h5><h2 id="虚拟机指令"><a href="#虚拟机指令" class="headerlink" title="虚拟机指令"></a>虚拟机指令</h2><p>1，ls ， ls -la :列出当前目录路文件</p>
+
+
+<h2 id="虚拟机指令"><a href="#虚拟机指令" class="headerlink" title="虚拟机指令"></a>虚拟机指令</h2><p>1，ls ， ls -la :列出当前目录路文件</p>
 <p>2，pwd ：当前工作目录路径</p>
 <p>3，cd &#x2F;&gt;&#x2F;&gt; ：切换工作目录</p>
 <p>4，mkdir  &gt;文件名：创建新目录</p>
@@ -113,7 +115,7 @@
 <p>14，ps  aux ：显示当前运行进程</p>
 <p>15，kill  进程 ：终止进程</p>
 <p>16，ifconfig&#x2F;ip&#x2F;ip  addr  show ：查看和配置网络接口信息</p>
-<p>17，ping ：测试与主机连通性</p>
+<p>17，ping   自己ip：测试与主机连通性</p>
 <p>18，wget&#x2F;curl ：从网络下载文件</p>
 <p>19，chmod  permissions 文件  ：修改文件或目录权限</p>
 <p>20，chown  owner:所有者  目录：修改目录文件所有者</p>
@@ -208,7 +210,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">Archives</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li></ul>
     </div>
   </div>
 
@@ -219,6 +221,10 @@
     <h3 class="widget-title">Recent Posts</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="/2026/12/01/blog-26-12-1/">blog 26 12 1</a>
+          </li>
         
           <li>
             <a href="/2026/11/30/blog-26-11-30/">blog 26 11 30</a>
@@ -234,10 +240,6 @@
         
           <li>
             <a href="/2026/11/27/blog-26-11-27/">blog26.11.27</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/26/blog-26-11-26/">blog26.11.26</a>
           </li>
         
       </ul>

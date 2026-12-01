@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>blog 26 12 1 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="函数体出现yield时，函数变成生成器函数 当调用生成器函数时，不执行代码，只返回一个生成器对象。需要next() 1234567891011def demo():    print(&quot;  A 开始执行&quot;)    yield 1    print(&quot;  B 从上次暂停处继续&quot;)    yield 2    print(&quot;  C 继续&quot;)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="blog 26 12 1">
+<meta property="og:url" content="https://mahaoran2008.github.io/2026/12/01/blog-26-12-1/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="函数体出现yield时，函数变成生成器函数 当调用生成器函数时，不执行代码，只返回一个生成器对象。需要next() 1234567891011def demo():    print(&quot;  A 开始执行&quot;)    yield 1    print(&quot;  B 从上次暂停处继续&quot;)    yield 2    print(&quot;  C 继续&quot;)">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-01T01:51:46.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:57:47.597Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://mahaoran2008.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-blog-26-12-1" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/01/blog-26-12-1/" class="article-date">
+  <time class="dt-published" datetime="2026-12-01T01:51:46.000Z" itemprop="datePublished">2026-12-01</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      blog 26 12 1
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>函数体出现yield时，函数变成生成器函数</p>
+<p>当调用生成器函数时，不执行代码，只返回一个生成器对象。需要next()</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">def demo():</span><br><span class="line">    print(&quot;  A 开始执行&quot;)</span><br><span class="line">    yield 1</span><br><span class="line">    print(&quot;  B 从上次暂停处继续&quot;)</span><br><span class="line">    yield 2</span><br><span class="line">    print(&quot;  C 继续&quot;)</span><br><span class="line">    yield 3</span><br><span class="line">    print(&quot;  D 函数体结束，自动抛 StopIteration&quot;)</span><br><span class="line"></span><br><span class="line">g = demo()</span><br><span class="line">print(next(g))</span><br></pre></td></tr></table></figure>
+
+<p>这时的输出结果  A 开始执行  ，yield 1 返回  1 ，并就此暂停</p>
+<p>要一次输出全部，可以使用for</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">for x in demo():</span><br><span class="line">  print(x)</span><br></pre></td></tr></table></figure>
+
+<p>函数里有 yield 就是生成器，return的值拿不到</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">def f():</span><br><span class="line">    yield 1</span><br><span class="line">    return 99</span><br><span class="line">for x in f():</span><br><span class="line">    print(x)</span><br></pre></td></tr></table></figure>
+
+<p>这里输出1</p>
+<p>例如</p>
+<p>写一个生成器，输出n,n-1,n-2, … , 1</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">def countdown(n):</span><br><span class="line">    while n &gt; 0:</span><br><span class="line">        yield n</span><br><span class="line">        n -= 1</span><br></pre></td></tr></table></figure>
+
+<p>生成器，接受一个数字列表，返回偶数</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">def num():</span><br><span class="line">    for x in num:</span><br><span class="line">        if x % 2 == 0:</span><br><span class="line">            yield x</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="练习"><a href="#练习" class="headerlink" title="练习"></a>练习</h4><p>对于给定成绩单，给出最高最低平均分。对成绩简单评价，列举不及格</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">scores = &#123;&quot;小明&quot;: 78, &quot;小红&quot;: 92, &quot;小刚&quot;: 65, &quot;小美&quot;: 88, &quot;小强&quot;: 55&#125;</span><br><span class="line">def grade (scores):</span><br><span class="line">    items = scores.items()</span><br><span class="line">    NAME = []</span><br><span class="line">    SCORE = []</span><br><span class="line">    for name, score in items:</span><br><span class="line">        print(name, score)</span><br><span class="line">        NAME.append(name)</span><br><span class="line">        SCORE.append(score)</span><br><span class="line">    print(&quot;最高分&quot;,max(SCORE))</span><br><span class="line">    print(&quot;最低分&quot;,min(SCORE))</span><br><span class="line">    print(&quot;平均分&quot;,sum(SCORE)/len(SCORE))</span><br><span class="line">    n = 0</span><br><span class="line">    while n &lt;= len(SCORE)-1:</span><br><span class="line">        if SCORE[n] &gt;= 90:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 优秀&quot; )</span><br><span class="line">        elif 90 &gt; SCORE[n] &gt;= 80:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 良好&quot;)</span><br><span class="line">        elif 80 &gt; SCORE[n] &gt;=60:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 及格&quot;)</span><br><span class="line">        elif SCORE[n] &lt; 60:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 不及格&quot;)</span><br><span class="line">        n+=1</span><br><span class="line">    low = [name for name, score in scores.items() if score &lt; 60]</span><br><span class="line">    print( &quot;不及格：&quot;)</span><br><span class="line">    return low</span><br><span class="line">print(grade(scores))</span><br></pre></td></tr></table></figure>
+
+<p>对于字典中的成绩单取分数</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">scores = &#123;&quot;小明&quot;: 78, &quot;小红&quot;: 92, &quot;小刚&quot;: 65, &quot;小美&quot;: 88, &quot;小强&quot;: 55&#125;</span><br><span class="line">best = max(scores, key=scores.get)</span><br><span class="line">print(&quot;最高分:&quot;, best, scores[best])</span><br></pre></td></tr></table></figure>
+
+<p>max遍历字典scores，得到的是字典的键，在遍历时调用了key函数，scores.get则是字典的键值</p>
+<p>因此max进行比较时比的是键值，而输出是键。scores[best]则是通过键取对应值</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://mahaoran2008.github.io/2026/12/01/blog-26-12-1/" data-id="cuiddQ_LV0pEmY1OoyivrPtz0" data-title="blog 26 12 1" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/11/30/blog-26-11-30/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">blog 26 11 30</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/01/blog-26-12-1/">blog 26 12 1</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/30/blog-26-11-30/">blog 26 11 30</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/29/blog-26-11-29/">blog 26 11 29</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/28/blog-26-11-28/">blog 26 11 28</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/27/blog-26-11-27/">blog26.11.27</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

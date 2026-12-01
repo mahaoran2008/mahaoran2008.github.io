@@ -71,6 +71,73 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-blog-26-12-1" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/01/blog-26-12-1/" class="article-date">
+  <time class="dt-published" datetime="2026-12-01T01:51:46.000Z" itemprop="datePublished">2026-12-01</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/01/blog-26-12-1/">blog 26 12 1</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>函数体出现yield时，函数变成生成器函数</p>
+<p>当调用生成器函数时，不执行代码，只返回一个生成器对象。需要next()</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">def demo():</span><br><span class="line">    print(&quot;  A 开始执行&quot;)</span><br><span class="line">    yield 1</span><br><span class="line">    print(&quot;  B 从上次暂停处继续&quot;)</span><br><span class="line">    yield 2</span><br><span class="line">    print(&quot;  C 继续&quot;)</span><br><span class="line">    yield 3</span><br><span class="line">    print(&quot;  D 函数体结束，自动抛 StopIteration&quot;)</span><br><span class="line"></span><br><span class="line">g = demo()</span><br><span class="line">print(next(g))</span><br></pre></td></tr></table></figure>
+
+<p>这时的输出结果  A 开始执行  ，yield 1 返回  1 ，并就此暂停</p>
+<p>要一次输出全部，可以使用for</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">for x in demo():</span><br><span class="line">  print(x)</span><br></pre></td></tr></table></figure>
+
+<p>函数里有 yield 就是生成器，return的值拿不到</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">def f():</span><br><span class="line">    yield 1</span><br><span class="line">    return 99</span><br><span class="line">for x in f():</span><br><span class="line">    print(x)</span><br></pre></td></tr></table></figure>
+
+<p>这里输出1</p>
+<p>例如</p>
+<p>写一个生成器，输出n,n-1,n-2, … , 1</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">def countdown(n):</span><br><span class="line">    while n &gt; 0:</span><br><span class="line">        yield n</span><br><span class="line">        n -= 1</span><br></pre></td></tr></table></figure>
+
+<p>生成器，接受一个数字列表，返回偶数</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">def num():</span><br><span class="line">    for x in num:</span><br><span class="line">        if x % 2 == 0:</span><br><span class="line">            yield x</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="练习"><a href="#练习" class="headerlink" title="练习"></a>练习</h4><p>对于给定成绩单，给出最高最低平均分。对成绩简单评价，列举不及格</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">scores = &#123;&quot;小明&quot;: 78, &quot;小红&quot;: 92, &quot;小刚&quot;: 65, &quot;小美&quot;: 88, &quot;小强&quot;: 55&#125;</span><br><span class="line">def grade (scores):</span><br><span class="line">    items = scores.items()</span><br><span class="line">    NAME = []</span><br><span class="line">    SCORE = []</span><br><span class="line">    for name, score in items:</span><br><span class="line">        print(name, score)</span><br><span class="line">        NAME.append(name)</span><br><span class="line">        SCORE.append(score)</span><br><span class="line">    print(&quot;最高分&quot;,max(SCORE))</span><br><span class="line">    print(&quot;最低分&quot;,min(SCORE))</span><br><span class="line">    print(&quot;平均分&quot;,sum(SCORE)/len(SCORE))</span><br><span class="line">    n = 0</span><br><span class="line">    while n &lt;= len(SCORE)-1:</span><br><span class="line">        if SCORE[n] &gt;= 90:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 优秀&quot; )</span><br><span class="line">        elif 90 &gt; SCORE[n] &gt;= 80:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 良好&quot;)</span><br><span class="line">        elif 80 &gt; SCORE[n] &gt;=60:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 及格&quot;)</span><br><span class="line">        elif SCORE[n] &lt; 60:</span><br><span class="line">            print(NAME[n],&quot;-&gt; 不及格&quot;)</span><br><span class="line">        n+=1</span><br><span class="line">    low = [name for name, score in scores.items() if score &lt; 60]</span><br><span class="line">    print( &quot;不及格：&quot;)</span><br><span class="line">    return low</span><br><span class="line">print(grade(scores))</span><br></pre></td></tr></table></figure>
+
+<p>对于字典中的成绩单取分数</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">scores = &#123;&quot;小明&quot;: 78, &quot;小红&quot;: 92, &quot;小刚&quot;: 65, &quot;小美&quot;: 88, &quot;小强&quot;: 55&#125;</span><br><span class="line">best = max(scores, key=scores.get)</span><br><span class="line">print(&quot;最高分:&quot;, best, scores[best])</span><br></pre></td></tr></table></figure>
+
+<p>max遍历字典scores，得到的是字典的键，在遍历时调用了key函数，scores.get则是字典的键值</p>
+<p>因此max进行比较时比的是键值，而输出是键。scores[best]则是通过键取对应值</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://mahaoran2008.github.io/2026/12/01/blog-26-12-1/" data-id="cuiddQ_LV0pEmY1OoyivrPtz0" data-title="blog 26 12 1" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-blog-26-11-30" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/30/blog-26-11-30/" class="article-date">
@@ -625,7 +692,9 @@
       
         <h2 id="简单的base64编码"><a href="#简单的base64编码" class="headerlink" title="简单的base64编码"></a>简单的base64编码</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">import base64</span><br><span class="line"></span><br><span class="line">s = input(&quot;输入:&quot;)</span><br><span class="line">s += &quot;=&quot; * (-len(s) % 4)</span><br><span class="line">print(base64.b64decode(s).decode(&quot;utf-8&quot;))</span><br><span class="line"></span><br><span class="line">v = input(&quot;输入:&quot;)</span><br><span class="line">print(base64.b64encode(v.encode(&quot;utf-8&quot;)).decode(&quot;utf-8&quot;))</span><br></pre></td></tr></table></figure>
 
-<h5 id=""><a href="#" class="headerlink" title=""></a></h5><h2 id="虚拟机指令"><a href="#虚拟机指令" class="headerlink" title="虚拟机指令"></a>虚拟机指令</h2><p>1，ls ， ls -la :列出当前目录路文件</p>
+
+
+<h2 id="虚拟机指令"><a href="#虚拟机指令" class="headerlink" title="虚拟机指令"></a>虚拟机指令</h2><p>1，ls ， ls -la :列出当前目录路文件</p>
 <p>2，pwd ：当前工作目录路径</p>
 <p>3，cd &#x2F;&gt;&#x2F;&gt; ：切换工作目录</p>
 <p>4，mkdir  &gt;文件名：创建新目录</p>
@@ -641,7 +710,7 @@
 <p>14，ps  aux ：显示当前运行进程</p>
 <p>15，kill  进程 ：终止进程</p>
 <p>16，ifconfig&#x2F;ip&#x2F;ip  addr  show ：查看和配置网络接口信息</p>
-<p>17，ping ：测试与主机连通性</p>
+<p>17，ping   自己ip：测试与主机连通性</p>
 <p>18，wget&#x2F;curl ：从网络下载文件</p>
 <p>19，chmod  permissions 文件  ：修改文件或目录权限</p>
 <p>20，chown  owner:所有者  目录：修改目录文件所有者</p>
@@ -950,7 +1019,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">Archives</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">November 2026</a></li></ul>
     </div>
   </div>
 
@@ -961,6 +1030,10 @@
     <h3 class="widget-title">Recent Posts</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="/2026/12/01/blog-26-12-1/">blog 26 12 1</a>
+          </li>
         
           <li>
             <a href="/2026/11/30/blog-26-11-30/">blog 26 11 30</a>
@@ -976,10 +1049,6 @@
         
           <li>
             <a href="/2026/11/27/blog-26-11-27/">blog26.11.27</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/26/blog-26-11-26/">blog26.11.26</a>
           </li>
         
       </ul>
