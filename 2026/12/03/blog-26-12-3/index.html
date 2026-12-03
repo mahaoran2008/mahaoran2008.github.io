@@ -6,15 +6,15 @@
   
   <title>blog 26 12 3 | Hexo</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="python 内置函数abs()用于返回数字绝对值,abs(x)中，x可以是整数，浮点数，复数 1print(abs(-199))  输出结果为 199 dict()创建字典 12d &#x3D; dict(name&#x3D;&quot;tom&quot;, age&#x3D;18)print(d)  输出结果为 {‘name’: ‘tom’, ‘age’: 18} help()获取内部函数，模块的帮助信息 1help(pr">
+  <meta name="description" content="python 内置函数abs()用于返回数字绝对值,abs(x)中，x可以是整数，浮点数，复数 1print(abs(-199))  输出结果为 199 dict()创建字典 12d &#x3D; dict(name&#x3D;&quot;tom&quot;, age&#x3D;18)print(d)  输出结果为 {‘name’: ‘tom’, ‘age’: 18} type()获取对象类型 12345678print(ty">
 <meta property="og:type" content="article">
 <meta property="og:title" content="blog 26 12 3">
 <meta property="og:url" content="https://mahaoran2008.github.io/2026/12/03/blog-26-12-3/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="python 内置函数abs()用于返回数字绝对值,abs(x)中，x可以是整数，浮点数，复数 1print(abs(-199))  输出结果为 199 dict()创建字典 12d &#x3D; dict(name&#x3D;&quot;tom&quot;, age&#x3D;18)print(d)  输出结果为 {‘name’: ‘tom’, ‘age’: 18} help()获取内部函数，模块的帮助信息 1help(pr">
+<meta property="og:description" content="python 内置函数abs()用于返回数字绝对值,abs(x)中，x可以是整数，浮点数，复数 1print(abs(-199))  输出结果为 199 dict()创建字典 12d &#x3D; dict(name&#x3D;&quot;tom&quot;, age&#x3D;18)print(d)  输出结果为 {‘name’: ‘tom’, ‘age’: 18} type()获取对象类型 12345678print(ty">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-03T01:03:37.000Z">
-<meta property="article:modified_time" content="2026-12-03T14:17:15.743Z">
+<meta property="article:modified_time" content="2026-12-03T14:32:24.364Z">
 <meta property="article:author" content="John Doe">
 <meta name="twitter:card" content="summary">
   
@@ -103,10 +103,18 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">d = dict(name=&quot;tom&quot;, age=18)</span><br><span class="line">print(d)</span><br></pre></td></tr></table></figure>
 
 <p>输出结果为 {‘name’: ‘tom’, ‘age’: 18}</p>
+<p>type()获取对象类型</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">print(type(1))</span><br><span class="line">print(type(1.1))</span><br><span class="line">print(type(&quot;abcd&quot;))</span><br><span class="line">print(type(True))</span><br><span class="line">print(type([1, 2, 3]))</span><br><span class="line">print(type(&#123;&quot;a&quot;: 1&#125;))</span><br><span class="line">print(type((1, 2)))</span><br><span class="line">print(type(&#123;1, 2&#125;))</span><br></pre></td></tr></table></figure>
+
+<p>输出如下&lt;class ‘int’&gt;<br>&lt;class ‘float’&gt;<br>&lt;class ‘str’&gt;<br>&lt;class ‘bool’&gt;<br>&lt;class ‘list’&gt;<br>&lt;class ‘dict’&gt;<br>&lt;class ‘tuple’&gt;<br>&lt;class ‘set’&gt;</p>
 <p>help()获取内部函数，模块的帮助信息</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">help(print)</span><br></pre></td></tr></table></figure>
 
 <p>输出结果为  print(*args, sep&#x3D;’ ‘, end&#x3D;’\n’, file&#x3D;None, flush&#x3D;False)</p>
+<p>dir()用于获取对象属性和方法列表</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">print(dir(print))</span><br></pre></td></tr></table></figure>
+
+<p>返回对象的所有属性和方法名称列表</p>
 <p>min(),max(),sum()</p>
 <p>用于返回给定参数的最小值，最大值，和</p>
 <p>all()判断可迭代对象所有元素布尔值是否都为真</p>
